@@ -10,6 +10,7 @@ use App\Http\Controllers\ModeleController;
 use App\Http\Controllers\ProduitController;
 use App\Http\Controllers\GarantieController;
 use App\Http\Controllers\CategorieController;
+use App\Http\Controllers\PermissionController;
 use App\Http\Controllers\TemoignageController;
 use App\Http\Controllers\GalerieImageController;
 use App\Http\Controllers\ImageProduitController;
@@ -80,3 +81,7 @@ Route::apiResource('/faqs', FaqController::class)->only(['index']);
 Route::apiResource('/roles', RoleController::class)->only(['index', 'store', 'destroy', 'show']);
 Route::post('/roles/{id}', [RoleController::class, 'update']);
 Route::post('{id}/assign-permission', [RoleController::class, 'assignPermission']);
+
+// Permissions
+Route::apiResource('/permissions', PermissionController::class)->only(['index', 'store', 'destroy', 'show']);
+Route::post('/permissions/{id}', [PermissionController::class, 'update']);

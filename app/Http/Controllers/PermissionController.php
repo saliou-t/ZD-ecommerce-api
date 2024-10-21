@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Spatie\Permission\Models\Permission;
 
 class PermissionController extends Controller
 {
@@ -11,15 +12,8 @@ class PermissionController extends Controller
      */
     public function index()
     {
-        //
-    }
-
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
+        $permissions = Permission::all();
+        return $this->customJsonResponse('Liste des permissions', $permissions);
     }
 
     /**
@@ -27,38 +21,28 @@ class PermissionController extends Controller
      */
     public function store(Request $request)
     {
-        //
-    }
-
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
-    {
-        //
+        $permission = Permission::create(['name' => $request->name]);
+        return $this->customJsonResponse('Permission creée avec succes', $permission);
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request, $id)
     {
-        //
+        $permission = Permission::find($id);
+        $permission->name = $request->name;
+        $permission->save();
+        return $this->customJsonResponse('Permission mise à jour avec succes', $permission);
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy($id)
     {
-        //
+        $permission = Permission::find($id);
+        $permission->delete();
+        return $this->customJsonResponse('Permission supprimée avec succes', $permission);  
     }
 }
