@@ -13,7 +13,8 @@ class FaqController extends Controller
      */
     public function index()
     {
-        //
+        $faqs = Faq::all();
+        return $this->customJsonResponse("Listes des faqs récupérées : ", $faqs);
     }
 
     /**
