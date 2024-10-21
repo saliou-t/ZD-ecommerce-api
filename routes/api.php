@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\FaqController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\RoleController;
+use App\Http\Controllers\UserController;
 use App\Http\Controllers\ZoneController;
 use App\Http\Controllers\MarqueController;
 use App\Http\Controllers\ModeleController;
@@ -85,3 +86,7 @@ Route::post('{id}/assign-permission', [RoleController::class, 'assignPermission'
 // Permissions
 Route::apiResource('/permissions', PermissionController::class)->only(['index', 'store', 'destroy', 'show']);
 Route::post('/permissions/{id}', [PermissionController::class, 'update']);
+
+// User
+Route::apiResource('/users', UserController::class)->only(['index','destroy', 'show']);
+Route::post('/assign-role/{id}', [UserController::class, 'assignRole']);
