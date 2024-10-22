@@ -13,15 +13,8 @@ class GalerieImageController extends Controller
      */
     public function index()
     {
-        //
-    }
-
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
+        $galerieImages = GalerieImage::all();
+        return $this->customJsonResponse("Listes des images récupérées : ", $galerieImages);
     }
 
     /**
@@ -29,7 +22,15 @@ class GalerieImageController extends Controller
      */
     public function store(StoreGalerieImageRequest $request)
     {
-        //
+        $galerieImage = new GalerieImage();
+        $galerieImage->fill($request->validated());
+        
+        if ($request->hasFile('chemin_storage')) {
+            $galerieImage->chemin_storage = $request->file('chemin_storage')->store('public/galerie_images');
+        }
+
+        $galerieImage->save();
+        return $this->customJsonResponse("Image créée", $galerieImage);
     }
 
     /**

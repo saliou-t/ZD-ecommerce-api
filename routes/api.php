@@ -1,15 +1,25 @@
 <?php
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CommandeController;
-use Illuminate\Foundation\Auth\EmailVerificationRequest;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Http\Request;
+use App\Http\Controllers\FaqController;
+use App\Http\Controllers\RoleController;
+use App\Http\Controllers\UserController;
+use App\Http\Controllers\ZoneController;
 use App\Http\Controllers\MarqueController;
 use App\Http\Controllers\ModeleController;
 use App\Http\Controllers\ProduitController;
 use App\Http\Controllers\GarantieController;
 use App\Http\Controllers\CategorieController;
+use App\Http\Controllers\PermissionController;
+use App\Http\Controllers\TemoignageController;
+use App\Http\Controllers\GalerieImageController;
 use App\Http\Controllers\ImageProduitController;
 use App\Http\Controllers\GarantieProduitController;
+use App\Http\Controllers\MessageContactDirectController;
+use Illuminate\Foundation\Auth\EmailVerificationRequest;
+
     
 
 
@@ -75,3 +85,23 @@ Route::post('/imageproduits/{id}', [ImageProduitController::class, 'update']);
 // Garantie Produit CRUD
 Route::apiResource('/garantieproduits', GarantieProduitController::class)->only(['index', 'store', 'destroy', 'show']);
 Route::post('/garantieproduits/{id}', [GarantieProduitController::class, 'update']);
+
+// Tables systemes
+Route::apiResource('/zones', ZoneController::class)->only(['index']);
+Route::apiResource('/messages', MessageContactDirectController::class)->only(['index']);
+Route::apiResource('/galeries', GalerieImageController::class)->only(['index', 'store']);
+Route::apiResource('/temoignages', TemoignageController::class)->only(['index']);
+Route::apiResource('/faqs', FaqController::class)->only(['index']);
+
+// Roles
+Route::apiResource('/roles', RoleController::class)->only(['index', 'store', 'destroy', 'show']);
+Route::post('/roles/{id}', [RoleController::class, 'update']);
+Route::post('{id}/assign-permission', [RoleController::class, 'assignPermission']);
+
+// Permissions
+Route::apiResource('/permissions', PermissionController::class)->only(['index', 'store', 'destroy', 'show']);
+Route::post('/permissions/{id}', [PermissionController::class, 'update']);
+
+// User
+Route::apiResource('/users', UserController::class)->only(['index','destroy', 'show']);
+Route::post('/assign-role/{id}', [UserController::class, 'assignRole']);

@@ -3,6 +3,8 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Contracts\Validation\Validator;
+use Illuminate\Http\Exceptions\HttpResponseException;
 
 class StoreGalerieImageRequest extends FormRequest
 {
@@ -11,7 +13,7 @@ class StoreGalerieImageRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -22,7 +24,16 @@ class StoreGalerieImageRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'chemin_storage' => ['required', 'image', 'mimes:jpeg,png,jpg,gif,svg', 'max:4096'],
+            'a_la_une' => ['boolean'],
         ];
+    }
+
+    public function failedValidation(Validator $validator)
+    {
+        throw new HttpResponseException(response()->json(
+            ['success' => false, 'errors' => $validator->errors()],
+            422
+        ));
     }
 }

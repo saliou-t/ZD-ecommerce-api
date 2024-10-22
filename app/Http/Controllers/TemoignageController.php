@@ -13,7 +13,8 @@ class TemoignageController extends Controller
      */
     public function index()
     {
-        //
+        $temoignages = Temoignage::all();
+        return $this->customJsonResponse("Listes des temoignages récupérés : ", $temoignages);
     }
 
     /**
