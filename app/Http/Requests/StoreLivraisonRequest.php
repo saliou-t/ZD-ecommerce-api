@@ -2,6 +2,8 @@
 
 namespace App\Http\Requests;
 
+use Illuminate\Contracts\Validation\Validator;
+use Illuminate\Http\Exceptions\HttpResponseException;
 use Illuminate\Foundation\Http\FormRequest;
 
 class StoreLivraisonRequest extends FormRequest
@@ -11,7 +13,7 @@ class StoreLivraisonRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -22,7 +24,19 @@ class StoreLivraisonRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            "libelle" => ["required", "string", "max:255"],
+            "etat_livraison" => ["required", "string", "max:255"],
+            "zone_id" => ["required", "exists:zones,id"],
+            "paiement_id" => ["required", "exists:paiements,id"],
         ];
     }
+
+    public function failedValidation(Validator $validator)
+    {
+        throw new HttpResponseException(response()->json(
+            ['success' => false, 'errors' => $validator->errors()],
+            422
+        ));
+    }
+    
 }

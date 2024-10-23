@@ -14,11 +14,16 @@ class Livraison extends Model
 
     public function paiement()
     {
-        return $this->hasOne(Paiement::class);
+        return $this->belongsTo(Paiement::class);
     }
 
     public function zone()
     {
         return $this->belongsTo(Zone::class);
+    }
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
     }
 }

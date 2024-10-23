@@ -1,17 +1,18 @@
 <?php
-use App\Http\Controllers\AuthController;
-use App\Http\Controllers\CommandeController;
-use Illuminate\Support\Facades\Route;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\FaqController;
+use App\Http\Controllers\AuthController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\ZoneController;
 use App\Http\Controllers\MarqueController;
 use App\Http\Controllers\ModeleController;
 use App\Http\Controllers\ProduitController;
+use App\Http\Controllers\CommandeController;
 use App\Http\Controllers\GarantieController;
 use App\Http\Controllers\CategorieController;
+use App\Http\Controllers\LivraisonController;
 use App\Http\Controllers\PermissionController;
 use App\Http\Controllers\TemoignageController;
 use App\Http\Controllers\GalerieImageController;
@@ -55,6 +56,15 @@ Route::middleware('auth:api')->group(function () {
     Route::get('/commandes/client', [CommandeController::class, 'myCommandes']);
     Route::get('/commandes/status/{etat_commande}', [CommandeController::class, 'indexByEtat']);
     Route::apiResource('/commandes', CommandeController::class);
+});
+
+// Livraison
+Route::middleware('auth:api')->group(function () {
+    Route::apiResource('/livraisons', LivraisonController::class);
+    Route::get('/livraisons/status/{etat_livraison}', [LivraisonController::class, 'indexByEtat']);
+    Route::patch('/livraisons/{id}/take-livraison', [LivraisonController::class, 'takeLivraison']);
+    Route::patch('/livraisons/{id}/mark-as-delivered', [LivraisonController::class, 'markAsDelivered']);
+    Route::get('/mydeliveries', [LivraisonController::class, 'myDeliveries']);
 });
 
 
